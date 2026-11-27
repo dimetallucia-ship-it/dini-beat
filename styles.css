@@ -1,0 +1,34 @@
+:root{--bg:#14261c;--card:#1f3a2a;--text:#f4efd8;--lime:#b5e655;--amber:#ffb23e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh}
+header,main,footer{width:100%;max-width:760px;margin:auto;padding:12px 16px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{flex:1}
+h1{margin:0;color:var(--lime)}
+header p{margin:0;font-size:.85rem}
+#dino{width:72px;height:60px}
+.skin{fill:var(--lime)}.spikes{fill:var(--amber)}
+.playing #dino{animation:dance .6s ease-in-out infinite alternate}
+@keyframes dance{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.playing #dino{animation:none}}
+main{flex:1;overflow-y:auto;min-height:0}
+button,.btn,select,input[type=search]{font:inherit;border-radius:999px;border:1px solid #47664f;background:var(--card);color:var(--text);padding:9px 14px}
+button,.btn,select{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--amber)}
+.btn,#play{background:var(--amber);color:#241500;border:0;font-weight:700}
+input[type=search]{width:100%}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;gap:6px;align-items:center;background:var(--card);border-radius:14px;margin-bottom:8px;padding:6px}
+li.current{outline:2px solid var(--lime)}
+li .title{flex:1;min-width:0;text-align:left;border:0;background:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+li button{padding:8px 11px}
+footer{background:#0d1a13;border-top:3px dashed var(--lime);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#now{text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.progress,.controls,.volume{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.progress input{flex:1;min-width:0}
+input[type=range]{accent-color:var(--lime)}
+[aria-pressed=true]{background:var(--lime);color:#10201a}
+.controls button{padding:9px 12px}
+.volume{font-size:.8rem}

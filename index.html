@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14261c">
+<title>DinoBeat</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <svg id="dino" viewBox="0 0 120 100" aria-hidden="true">
+    <path class="spikes" d="M34 52l6-14 7 10 6-15 8 13 5-14 7 13z"/>
+    <path class="skin" d="M4 70Q22 74 30 58Q42 40 66 46V26Q68 10 88 10Q114 12 112 28Q110 40 90 40H86V62Q84 76 74 78V94H62V80H50V94H38V76Q24 86 4 70Z"/>
+    <circle cx="90" cy="22" r="4" fill="#10201a"/>
+    <path d="M94 33h14" stroke="#10201a" stroke-width="2.500" stroke-linecap="round"/>
+  </svg>
+  <div><h1>DinoBeat</h1><p>Tu música, con rugido propio</p></div>
+  <label class="btn" for="files">+ Agregar música</label>
+  <input id="files" type="file" accept="audio/*,.mp3,.m4a,.ogg,.wav,.flac" multiple hidden>
+</header>
+
+<main>
+  <input id="search" type="search" placeholder="Rastrear una canción…" aria-label="Buscar canciones">
+  <nav>
+    <select id="view" aria-label="Elegir lista"></select>
+    <button id="newList">Nueva playlist</button>
+    <button id="delList" hidden>Borrar playlist</button>
+  </nav>
+  <p id="status" role="status"></p>
+  <ul id="tracks"></ul>
+</main>
+
+<footer>
+  <div id="now">Elegí una canción</div>
+  <div class="progress">
+    <span id="time">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Avance">
+    <span id="duration">0:00</span>
+  </div>
+  <div class="controls">
+    <button id="shuffle" aria-pressed="false">Mezclar</button>
+    <button id="prev" aria-label="Anterior">⏮</button>
+    <button id="play" aria-label="Reproducir">▶</button>
+    <button id="next" aria-label="Siguiente">⏭</button>
+    <button id="repeat" aria-pressed="false">Repetir</button>
+  </div>
+  <label class="volume">Volumen <input id="volume" type="range" min="0" max="1" step="0.05" value="1"></label>
+</footer>
+<audio id="audio"></audio>
+<script src="app.js"></script>
+</body>
+</html>
